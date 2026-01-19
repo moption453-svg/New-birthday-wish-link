@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ffdee9 0%, #b5fffc 100%);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    flex-direction: column;
+  }
+
+  h1 {
+    font-size: 3em;
+    color: #444;
+    text-shadow: 2px 2px 8px #fff;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeInText 2s ease-in forwards 1.5s;
+  }
+
+  .stage {
+    position: relative;
+    width: 100%;
+    height: 400px;
+  }
+
+  .bear {
+    position: absolute;
+    width: 180px;
+    bottom: 0;
+  }
+
+  #bear1 { left: -200px; animation: moveRight 4s ease-in-out forwards; }
+  #bear2 { right: -200px; animation: moveLeft 4s ease-in-out forwards; }
+
+  /* Bears move to center */
+  @keyframes moveRight {
+    0% { left: -200px; }
+    70% { left: 50%; transform: translateX(-50px); }
+    100% { left: 50%; transform: translateX(-50px); }
+  }
+  @keyframes moveLeft {
+    0% { right: -200px; }
+    70% { right: 50%; transform: translateX(50px); }
+    100% { right: 50%; transform: translateX(50px); }
+  }
+
+  /* Text fade in */
+  @keyframes fadeInText {
+    to { opacity: 1; }
+  }
+</style>
+
+</head>
+<body>
+
+<h1>Happy Birthday ❤️ Love You So Much!</h1>
+
+<div class="stage">
+  <!-- Left bear image (walking/cute) -->
+  <img id="bear1" class="bear" src="https://pixabay.com/get/g8eb3c03e5fd06c95cb5871376f3b78f539fddabbb742c2a993cb2deae8a41aeb03c85626358adf6e58d7fe2c09eb6e2608cc3cbdfdcb9cab6ad0dfb4c587a08c_640.png" alt="Bear Left">
+
+  <!-- Right bear image (walking/cute) -->
+  <img id="bear2" class="bear" src="https://pixabay.com/get/g58e8b7bcdb4bc20682f8c9cd129fd747c8e0571ac48dc7f5fc6d3fd6f00fb10537c7d99fc1ff0e125c7a07c20ac314303bd4c52ce1a9294cc6fc1f12bcb9f4bb_640.png" alt="Bear Right">
+</div>
+
+<script>
+  // After movement completes, replace both with a hug/kiss GIF
+  setTimeout(() => {
+    document.getElementById('bear1').src =
+      "https://media.tenor.com/2t6cGX8d6jsAAAAC/cute-bear-hug.gif"; // GIF showing hugging/kissing bears
+    document.getElementById('bear2').remove(); // remove second bear for clear view
+  }, 4000);
+</script>
+
+</body>
+</html>
